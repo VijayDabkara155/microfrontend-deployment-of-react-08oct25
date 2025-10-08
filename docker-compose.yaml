@@ -1,0 +1,54 @@
+version: "3.8"
+
+services:
+  header:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        APP_PATH: project/frontend/header
+    working_dir: /app
+    ports:
+      - "3001:3000"
+    container_name: header
+    restart: always
+
+  footer:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        APP_PATH: project/frontend/footer
+    working_dir: /app
+    ports:
+      - "3002:3000"
+    container_name: footer
+    restart: always
+
+  container:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        APP_PATH: project/frontend/container
+    working_dir: /app
+    ports:
+      - "3000:3000"
+    container_name: container
+    depends_on:
+      - header
+      - footer
+    restart: always
+
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        APP_PATH: project/backend
+    working_dir: /app
+    ports:
+      - "8080:8080"
+    container_name: backend
+    restart: always
+
